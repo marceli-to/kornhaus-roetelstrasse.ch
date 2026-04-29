@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(composer remove:*)",
+      "Bash(composer upgrade:*)",
+      "Bash(git add:*)",
+      "Bash(git rebase:*)",
+      "Bash(git stash pop:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
