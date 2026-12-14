@@ -1,12 +1,28 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-BolSwUUN.css",
+    "file": "assets/app-DTLGl7P6.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
     "names": [
       "app.css"
     ]
+  },
+  "resources/fonts/work-sans-italic-latin-ext.woff2": {
+    "file": "assets/work-sans-italic-latin-ext-CQVKRA5l.woff2",
+    "src": "resources/fonts/work-sans-italic-latin-ext.woff2"
+  },
+  "resources/fonts/work-sans-italic-latin.woff2": {
+    "file": "assets/work-sans-italic-latin-DX3iizNo.woff2",
+    "src": "resources/fonts/work-sans-italic-latin.woff2"
+  },
+  "resources/fonts/work-sans-latin-ext.woff2": {
+    "file": "assets/work-sans-latin-ext-Ct2Hid3G.woff2",
+    "src": "resources/fonts/work-sans-latin-ext.woff2"
+  },
+  "resources/fonts/work-sans-latin.woff2": {
+    "file": "assets/work-sans-latin-BGbNWJ1H.woff2",
+    "src": "resources/fonts/work-sans-latin.woff2"
   },
   "resources/js/app.js": {
     "file": "assets/app-BITTLiZc.js",
