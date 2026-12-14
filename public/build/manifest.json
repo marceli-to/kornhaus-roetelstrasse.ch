@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-MGfYtu-Y.css",
+    "file": "assets/app-TRUp1tut.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -31,7 +31,7 @@
     "isEntry": true
   },
   "resources/js/form/register.js": {
-    "file": "assets/register-CfpzewJw.js",
+    "file": "assets/register-vUVGIpFk.js",
     "name": "register",
     "src": "resources/js/form/register.js",
     "isEntry": true
