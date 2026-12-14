@@ -1,0 +1,28 @@
+title: Anmeldeformular
+fields:
+  -
+    handle: title
+    field:
+      type: text
+      display: Titel
+  -
+    handle: text
+    field:
+      type: bard
+      display: Einleitung
+      buttons:
+        - bold
+        - italic
+        - anchor
+      remove_empty_nodes: true
+  -
+    handle: closed_text
+    field:
+      type: bard
+      display: 'Text bei geschlossener Anmeldung'
+      instructions: 'Wird anstelle des Formulars gezeigt, solange keine Anmeldungen möglich sind (APPLICATION_FORM_OPEN in der .env).'
+      buttons:
+        - bold
+        - italic
+        - anchor
+      remove_empty_nodes: true

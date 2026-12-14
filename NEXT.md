@@ -31,6 +31,28 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
   module preload. Smoke test (`php artisan test`): every published entry
   renders, the main CP screens load.
 
+## Done (2026-12-14): sign-up form
+
+- Statamic set «Anmeldeformular» (`application_form`): a Vue 3 island
+  (`resources/js/form`), copied from aporta-stiftung.ch without the password
+  gate and the renewal mode. Preferences are the estate's rooms, floors and
+  exteriors; all choices and the rent limits come from liegenschaften's
+  `/api/v1/lookups?estate=kornhaus-roetelstrasse`.
+- `POST /api/form/register` (10/min per IP) validates as strictly as
+  liegenschaften does (choices checked against the same lookups, 503 while
+  they cannot be loaded), keeps the sign-up in
+  `storage/app/private/json/pending`, and queues `ForwardApplication`
+  (15 tries over ~1.5 days; a refusal is not retried and mails
+  `APPLICATION_FAILURE_ALERT_EMAIL`).
+- Open/closed: `APPLICATION_FORM_OPEN`. Closed, the block shows its
+  «Text bei geschlossener Anmeldung» and the endpoint answers 403.
+- Queue on sqlite (`database/database.sqlite`), worked by the scheduler
+  every minute (`queue:work --stop-when-empty`).
+- Locally an unpublished page `/anmeldung` holds the block (content is not
+  in git: create the page in the CP on production).
+- Verified: 14 tests; locally in the browser, form → queue → liegenschaften,
+  stored with the right estate, rooms, floors and E.164 phones.
+
 ## Next
 
 **Deploy to production:**
@@ -41,6 +63,17 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
   `BROADCAST_CONNECTION`
 - `php artisan optimize:clear`, `php please stache:refresh`
 - CP users have to log in once more (session cookie name changed)
+- Sign-up form: `.env` gets `DB_CONNECTION=sqlite` (remove the other `DB_*`
+  lines), `QUEUE_CONNECTION=database`, `INTAKE_API_KEY` (from
+  `php artisan intake:key` in liegenschaften), `APPLICATION_FAILURE_ALERT_EMAIL`,
+  `APPLICATION_FORM_OPEN=false` until the go; then `touch
+  database/database.sqlite && php artisan migrate --force`. Cron:
+  `* * * * * php artisan schedule:run`. liegenschaften must be deployed first.
 
-**Then:** the KORO sign-up form (plan in
-liegenschaften.aporta-stiftung.ch `.rewrite/07-koro-applications.md`).
+**Open (client):**
+- Copy the form inherited from aporta: dog ban («Hunde sind in den
+  Liegenschaften nicht erlaubt»), the parking note (mentions
+  «Siedlungen mit Mobilitätskonzept»). Do they apply to KORO?
+- Privacy policy: mention the sign-up data and that it goes to the
+  foundation.
+- Who gets the failure alert mail.

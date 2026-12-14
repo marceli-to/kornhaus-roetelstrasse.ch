@@ -1,0 +1,24 @@
+<section data-section="anmeldung" class="application-form">
+  {{ partial:layout/inner class="py-72 md:py-96 lg:py-160" }}
+    {{ partial:components/anchor name="anmeldung" }}
+    <div class="max-w-5xl">
+      {{ if title }}
+        <h1>{{ title }}</h1>
+      {{ /if }}
+      {{ if config:application.open }}
+        {{ if text }}
+          <div class="mb-48 md:mb-72">{{ text }}</div>
+        {{ /if }}
+        <div
+          id="form-register"
+          data-lookups-url="{{ config:application.lookups_url }}?estate={{ config:application.estate | urlencode }}"
+          data-store-url="/api/form/register">
+          <noscript>Für das Anmeldeformular muss JavaScript aktiviert sein.</noscript>
+        </div>
+        {{ vite src="resources/js/form/register.js" }}
+      {{ else }}
+        <div>{{ closed_text ?? "Wohnungsanmeldungen sind derzeit nicht möglich." }}</div>
+      {{ /if }}
+    </div>
+  {{ /partial:layout/inner }}
+</section>

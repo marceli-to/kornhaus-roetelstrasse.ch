@@ -1,0 +1,27 @@
+{
+  "shares_apartment": true,
+  "main_applicant": {
+    "salutation": "frau", "first_name": "Test", "last_name": "Person", "street": "Teststrasse", "street_number": "1",
+    "postal_code": "8000", "city": "Zürich", "birth_date": "1985-04-02", "marital_status": "married", "nationality": "CH",
+    "place_of_origin": "Bern", "residence_permit": null, "swiss_residence_since": null, "mobile_phone": "079 123 45 67",
+    "landline_phone": null, "email": "Test.Person@example.com", "occupation": "Pflege", "employment_status": "employed",
+    "debt_enforcement_last_2y": false,
+    "employer": {"name": "Spital", "workload_percent": 80, "annual_income_bracket": "20k_30k"},
+    "current_housing": {"tenant_role": "main_tenant", "terminated_by_landlord": false, "termination_reason": null,
+      "landlord_name": "Verwaltung AG", "landlord_contact_person": null, "landlord_phone": "044 123 45 67"}
+  },
+  "co_applicant": {
+    "relationship_to_main": "spouse", "same_address_as_main": true,
+    "salutation": "herr", "first_name": "Zweite", "last_name": "Person", "street": null, "street_number": null,
+    "postal_code": null, "city": null, "birth_date": "1983-01-10", "marital_status": "married", "nationality": "DE",
+    "place_of_origin": null, "residence_permit": "C", "swiss_residence_since": "2010-05-01", "mobile_phone": "+49 151 12345678",
+    "landline_phone": null, "email": "zweite@example.com", "occupation": "Lehrer", "employment_status": "student",
+    "debt_enforcement_last_2y": false, "employer": null,
+    "current_housing": {"tenant_role": "main_tenant", "terminated_by_landlord": false, "termination_reason": null,
+      "landlord_name": "Verwaltung AG", "landlord_contact_person": null, "landlord_phone": null}
+  },
+  "housing_wish": {"earliest_move_in": "2027-10-01", "max_gross_rent": "2400.00", "rooms": [2, 4], "floors": [1, 7], "exteriors": ["balcony"]},
+  "household_info": {"total_persons": 3, "adults_count": 2, "children_count": 1, "all_children_live_constantly": true,
+    "has_pets": false, "pets_description": null, "has_car": false, "car_count": null, "needs_parking": null, "remarks": "Test"},
+  "children": [{"position": 1, "birth_year": 2019}]
+}

@@ -97,6 +97,13 @@ tabs:
                       fields:
                         -
                           import: video
+                    application_form:
+                      display: Anmeldeformular
+                      instructions: 'Formular für Wohnungsanmeldungen'
+                      icon: content-writing-pencil
+                      fields:
+                        -
+                          import: application_form
   seo:
     display: SEO
     sections:

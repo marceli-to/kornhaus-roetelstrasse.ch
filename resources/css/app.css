@@ -167,3 +167,11 @@ body.page-privacy main a,
 body.page-imprint main a {
   @apply underline underline-offset-4 decoration-1 hover:no-underline
 }
+
+body.page-application main {
+  @apply pt-72 xl:pt-96;
+}
+
+.application-form form h2 {
+  @apply mb-24;
+}
