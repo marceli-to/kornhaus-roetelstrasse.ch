@@ -719,11 +719,12 @@
 						</div>
 					</form-group>
 					<form-group :error="hasError('housing_wish.max_gross_rent')" :message="errorMessage('housing_wish.max_gross_rent')">
-						<form-label :error="hasError('housing_wish.max_gross_rent')">max. Mietzins in CHF (inkl. Nebenkosten, {{ rentLimits.min }}–{{ rentLimits.max }})</form-label>
+						<form-label :error="hasError('housing_wish.max_gross_rent')">max. Mietzins in CHF</form-label>
 						<form-input type="number" :min="rentLimits.min" :max="rentLimits.max" v-model="form.housing_wish.max_gross_rent"
 							:error="hasError('housing_wish.max_gross_rent')"
 							@focus="removeError('housing_wish.max_gross_rent')">
 						</form-input>
+						<div class="text-xs lg:text-sm mt-8">Inkl. Nebenkosten, zwischen {{ rentLimits.min }} und {{ rentLimits.max }} Franken</div>
 					</form-group>
 					<form-group :error="hasError('housing_wish.earliest_move_in')" :message="errorMessage('housing_wish.earliest_move_in')">
 						<form-label :error="hasError('housing_wish.earliest_move_in')">Bezugstermin frühestens</form-label>
