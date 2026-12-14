@@ -13,7 +13,15 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 - `{{ nav:main }}` → `{{ nav handle="main" }}`, search index on `content`
   instead of the removed `all`, parent field removed from the page blueprint
   (`updates:run`).
-- Front end unchanged (the committed `public/build` is used as before).
+- Front end: Vite 7 + Tailwind 4 (theme in `resources/css/app.css`,
+  utilities imported unlayered so the site CSS behaves as with Tailwind 3).
+  Only Alpine is left as a dependency; Vue, axios, Fancybox and the
+  Tailwind plugins were never used. Computed styles and boxes of every
+  element on 4 pages × 5 widths (375–1440) × 5 states (alert, closed,
+  scrolled, menu open, hover) against the old build: 0 box differences;
+  only invisible ones left (`translate`/`scale` instead of `transform`,
+  `space-*` margin on the other side, oklab colours, full radius value).
+  Hover now only applies on devices that can hover (Tailwind 4 default).
 - Verified: rendered HTML of `/`, `/impressum`, `/datenschutz` and a 404
   identical to before, apart from the CSRF token and `as="script"` on the
   module preload. Smoke test (`php artisan test`): every published entry
