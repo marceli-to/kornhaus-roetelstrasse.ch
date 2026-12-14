@@ -22,6 +22,10 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
   only invisible ones left (`translate`/`scale` instead of `transform`,
   `space-*` margin on the other side, oklab colours, full radius value).
   Hover now only applies on devices that can hover (Tailwind 4 default).
+- Work Sans self-hosted (`resources/fonts`, Google's v24 files), no more
+  requests to Google; screenshots pixel-identical.
+- Open (content, for the client): the privacy policy still describes Google
+  Analytics and Privacy Shield, but the site loads no analytics.
 - Verified: rendered HTML of `/`, `/impressum`, `/datenschutz` and a 404
   identical to before, apart from the CSRF token and `as="script"` on the
   module preload. Smoke test (`php artisan test`): every published entry
