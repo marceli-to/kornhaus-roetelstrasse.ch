@@ -7,9 +7,9 @@ use Tests\TestCase;
 
 class ApartmentsTableTest extends TestCase
 {
-	private function table(array $apartments): string
+	private function table(array $apartments, array $data = []): string
 	{
-		return view('partials.components.apartments', ['apartments' => $apartments])->render();
+		return view('partials.components.apartments', ['apartments' => $apartments, ...$data])->render();
 	}
 
 	public function test_without_area_and_rent_the_table_has_two_columns(): void
@@ -46,6 +46,25 @@ class ApartmentsTableTest extends TestCase
 		// The row without an area gets no stray unit.
 		$this->assertSame(1, substr_count($html, 'm<sup>2</sup>'));
 		$this->assertStringContainsString('Nettomietzinse in CHF', $html);
+	}
+
+	public function test_a_note_replaces_the_currency_line(): void
+	{
+		$html = $this->table([
+			['quantity' => 3, 'description' => 'Typ A', 'rent' => '34'],
+		], ['note' => 'Ein Hinweis <zur> Tabelle']);
+
+		$this->assertStringContainsString('Ein Hinweis &lt;zur&gt; Tabelle</p>', $html);
+		$this->assertStringNotContainsString('Nettomietzinse in CHF', $html);
+	}
+
+	public function test_a_note_shows_without_rents_too(): void
+	{
+		$html = $this->table([
+			['quantity' => 3, 'description' => 'Typ A'],
+		], ['note' => 'Ein Hinweis']);
+
+		$this->assertStringContainsString('Ein Hinweis</p>', $html);
 	}
 
 	public function test_the_type_is_plain_text(): void

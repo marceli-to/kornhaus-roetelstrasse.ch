@@ -8,7 +8,7 @@
     {{# The area and rent columns only appear once a row has a value. With them the table stacks below sm (.apartments-stacked in app.css): four columns don't fit a phone. #}}
     {{ has_area = (apartments | pluck('area') | filter_empty | count) > 0 }}
     {{ has_rent = (apartments | pluck('rent') | filter_empty | count) > 0 }}
-    <table class="{{ has_rent ? 'mb-12 md:mb-16' : 'mb-32 md:mb-44 lg:mb-56' }} w-full {{ has_area || has_rent ? 'apartments-stacked max-w-6xl' : 'max-w-4xl' }} text-sm md:text-md lg:text-lg xl:text-xl">
+    <table class="{{ has_rent || note ? 'mb-12 md:mb-16' : 'mb-32 md:mb-44 lg:mb-56' }} w-full {{ has_area || has_rent ? 'apartments-stacked max-w-6xl' : 'max-w-4xl' }} text-sm md:text-md lg:text-lg xl:text-xl">
       <thead class="font-work-sans font-bold text-xs text-left [&>tr]:border-b-2 [&>tr]:border-charcoal [&>tr>th]:pb-12 [&>tr>th]:md:pb-16">
         <tr>
           <th scope="col" class="pr-18 sm:pr-24 md:pr-36 lg:pr-48">Anzahl</th>
@@ -28,7 +28,10 @@
         {{ /apartments }}
       </tbody>
     </table>
-    {{ if has_rent }}
+    {{# The editor's note; without one, the currency line as soon as there are rents. #}}
+    {{ if note }}
+      <p class="mb-32 md:mb-44 lg:mb-56 text-xs md:text-sm">{{ note | sanitize }}</p>
+    {{ elseif has_rent }}
       <p class="mb-32 md:mb-44 lg:mb-56 text-xs md:text-sm">Nettomietzinse in CHF</p>
     {{ /if }}
   {{ /if }}

@@ -41,8 +41,15 @@ fields:
                   field:
                     type: text
                     display: Mietzins
-                    instructions: 'Ohne «CHF». Unter der Tabelle steht automatisch «Nettomietzinse in CHF». Leer lassen, wenn noch nicht bekannt.'
+                    instructions: 'Ohne «CHF». Die Währung steht im Hinweis unter der Tabelle. Leer lassen, wenn noch nicht bekannt.'
                     instructions_position: below
                     width: 100
+  -
+    handle: note
+    field:
+      type: text
+      display: 'Hinweis unter der Tabelle'
+      instructions: 'Erscheint klein unter der Tabelle. Leer lassen für «Nettomietzinse in CHF» (nur wenn Mietzinse erfasst sind).'
+      instructions_position: below
   -
     import: editor
