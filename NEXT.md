@@ -68,11 +68,13 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 ## Done (2026-12-17): area and rent per apartment row
 
 - «Wohnungen» rows have two new optional text fields, «Fläche» (`area`) and
-  «Mietzins» (`rent`), entered with unit and currency. A column only shows
-  once a row has a value for it, so the table is unchanged until the client
-  fills them in. Below `sm` the two values sit under the type instead.
-- Open (client): the column titles «Fläche» / «Mietzins» are mine, and
-  whether the rent is net or gross is up to the text they enter.
+  «Mietzins» (`rent`), each on its own row in the CP. The area is entered
+  without unit («ca. 60»); the template adds «m<sup>2</sup>». The rent is
+  entered without «CHF»; the line «Mietzinse in CHF» appears below the table
+  once a row has a rent.
+- A column only shows once a row has a value for it, so the table is
+  unchanged until the client fills them in. Below `sm` the two values sit
+  under the type instead.
 
 ## Next
 

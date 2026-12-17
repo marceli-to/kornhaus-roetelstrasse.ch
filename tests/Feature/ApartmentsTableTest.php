@@ -20,12 +20,13 @@ class ApartmentsTableTest extends TestCase
 		$this->assertSame(2, substr_count($html, '<th '));
 		$this->assertStringNotContainsString('Fläche', $html);
 		$this->assertStringNotContainsString('Mietzins', $html);
+		$this->assertStringNotContainsString('<sup>', $html);
 	}
 
 	public function test_area_and_rent_get_their_own_columns(): void
 	{
 		$html = $this->table([
-			['quantity' => 3, 'description' => 'Typ A', 'area' => '12 m²', 'rent' => 'CHF 34'],
+			['quantity' => 3, 'description' => 'Typ A', 'area' => 'ca. 12', 'rent' => '34'],
 			['quantity' => 5, 'description' => 'Typ B'],
 		]);
 
@@ -34,17 +35,22 @@ class ApartmentsTableTest extends TestCase
 		$this->assertStringContainsString('>Mietzins</th>', $html);
 		// Each row has both cells, so a row without values keeps the columns aligned.
 		$this->assertSame(4, substr_count($html, 'hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap'));
-		$this->assertStringContainsString('whitespace-nowrap">12 m²</td>', $html);
-		$this->assertStringContainsString('whitespace-nowrap">CHF 34</td>', $html);
+		$this->assertStringContainsString('whitespace-nowrap">ca. 12 m<sup>2</sup></td>', $html);
+		$this->assertStringContainsString('whitespace-nowrap">34</td>', $html);
+		// The row without an area gets no stray unit.
+		$this->assertSame(2, substr_count($html, 'm<sup>2</sup>'));
+		$this->assertStringContainsString('Mietzinse in CHF', $html);
 	}
 
 	public function test_a_column_only_appears_when_a_row_has_a_value_for_it(): void
 	{
 		$html = $this->table([
-			['quantity' => 3, 'description' => 'Typ A', 'rent' => 'CHF 34'],
+			['quantity' => 3, 'description' => 'Typ A', 'rent' => '34'],
 		]);
 
 		$this->assertSame(3, substr_count($html, '<th '));
 		$this->assertStringNotContainsString('Fläche', $html);
+		$this->assertStringNotContainsString('<sup>', $html);
+		$this->assertStringContainsString('Mietzinse in CHF', $html);
 	}
 }

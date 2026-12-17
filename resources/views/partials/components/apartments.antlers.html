@@ -8,7 +8,7 @@
     {{# The area and rent columns only appear once a row has a value. Below sm they move under the type. #}}
     {{ has_area = (apartments | pluck('area') | filter_empty | count) > 0 }}
     {{ has_rent = (apartments | pluck('rent') | filter_empty | count) > 0 }}
-    <table class="mb-32 md:mb-44 lg:mb-56 w-full {{ has_area || has_rent ? 'max-w-6xl' : 'max-w-4xl' }} text-sm md:text-md lg:text-lg xl:text-xl">
+    <table class="{{ has_rent ? 'mb-12 md:mb-16' : 'mb-32 md:mb-44 lg:mb-56' }} w-full {{ has_area || has_rent ? 'max-w-6xl' : 'max-w-4xl' }} text-sm md:text-md lg:text-lg xl:text-xl">
       <thead class="font-work-sans font-bold text-xs text-left [&>tr]:border-b-2 [&>tr]:border-charcoal [&>tr>th]:pb-12 [&>tr>th]:md:pb-16">
         <tr>
           <th scope="col" class="pr-18 sm:pr-24 md:pr-36 lg:pr-48">Anzahl</th>
@@ -25,17 +25,20 @@
               {{ description }}
               {{ if area || rent }}
                 <dl class="sm:hidden mt-4">
-                  {{ if area }}<div><dt class="inline font-semibold">Fläche:</dt> <dd class="inline">{{ area }}</dd></div>{{ /if }}
+                  {{ if area }}<div><dt class="inline font-semibold">Fläche:</dt> <dd class="inline">{{ area }} m<sup>2</sup></dd></div>{{ /if }}
                   {{ if rent }}<div><dt class="inline font-semibold">Mietzins:</dt> <dd class="inline">{{ rent }}</dd></div>{{ /if }}
                 </dl>
               {{ /if }}
             </td>
-            {{ if has_area }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ area }}</td>{{ /if }}
+            {{ if has_area }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ if area }}{{ area }} m<sup>2</sup>{{ /if }}</td>{{ /if }}
             {{ if has_rent }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ rent }}</td>{{ /if }}
           </tr>
         {{ /apartments }}
       </tbody>
     </table>
+    {{ if has_rent }}
+      <p class="mb-32 md:mb-44 lg:mb-56 text-xs md:text-sm">Mietzinse in CHF</p>
+    {{ /if }}
   {{ /if }}
   {{ if editor }}
     <article class="max-w-5xl">
