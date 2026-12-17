@@ -41,7 +41,7 @@ fields:
                   field:
                     type: text
                     display: Mietzins
-                    instructions: 'Ohne «CHF». Unter der Tabelle steht automatisch «Mietzinse in CHF». Leer lassen, wenn noch nicht bekannt.'
+                    instructions: 'Ohne «CHF». Unter der Tabelle steht automatisch «Nettomietzinse in CHF». Leer lassen, wenn noch nicht bekannt.'
                     instructions_position: below
                     width: 100
   -

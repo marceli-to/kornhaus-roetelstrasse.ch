@@ -70,7 +70,7 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 - «Wohnungen» rows have two new optional text fields, «Fläche» (`area`) and
   «Mietzins» (`rent`), each on its own row in the CP. The area is entered
   without unit («ca. 60»); the template adds «m<sup>2</sup>». The rent is
-  entered without «CHF»; the line «Mietzinse in CHF» appears below the table
+  entered without «CHF»; the line «Nettomietzinse in CHF» appears below the table
   once a row has a rent.
 - «Typ» is a plain text field now instead of Bard, and all four fields take
   a full row in the CP. The rows already saved hold Bard nodes:

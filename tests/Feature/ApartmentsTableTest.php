@@ -45,7 +45,7 @@ class ApartmentsTableTest extends TestCase
 		$this->assertStringContainsString('whitespace-nowrap">34</td>', $html);
 		// The row without an area gets no stray unit.
 		$this->assertSame(1, substr_count($html, 'm<sup>2</sup>'));
-		$this->assertStringContainsString('Mietzinse in CHF', $html);
+		$this->assertStringContainsString('Nettomietzinse in CHF', $html);
 	}
 
 	public function test_the_type_is_plain_text(): void
@@ -81,6 +81,6 @@ class ApartmentsTableTest extends TestCase
 		$this->assertSame(3, substr_count($html, '<th '));
 		$this->assertStringNotContainsString('Fläche', $html);
 		$this->assertStringNotContainsString('<sup>', $html);
-		$this->assertStringContainsString('Mietzinse in CHF', $html);
+		$this->assertStringContainsString('Nettomietzinse in CHF', $html);
 	}
 }
