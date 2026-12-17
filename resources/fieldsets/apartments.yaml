@@ -40,7 +40,7 @@ fields:
                   handle: rent
                   field:
                     type: text
-                    display: Mietzins
+                    display: Nettomietzins
                     instructions: 'Ohne «CHF». Die Währung steht im Hinweis unter der Tabelle. Leer lassen, wenn noch nicht bekannt.'
                     instructions_position: below
                     width: 100

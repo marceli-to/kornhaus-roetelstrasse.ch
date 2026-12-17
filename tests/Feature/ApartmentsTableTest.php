@@ -34,10 +34,10 @@ class ApartmentsTableTest extends TestCase
 
 		$this->assertSame(4, substr_count($html, '<th '));
 		$this->assertStringContainsString('>Fläche</th>', $html);
-		$this->assertStringContainsString('>Mietzins</th>', $html);
+		$this->assertStringContainsString('>Nettomietzins</th>', $html);
 		// Each row has both cells, so a row without values keeps the columns aligned.
 		$this->assertSame(2, substr_count($html, '<td data-label="Fläche"'));
-		$this->assertSame(2, substr_count($html, '<td data-label="Mietzins"'));
+		$this->assertSame(2, substr_count($html, '<td data-label="Nettomietzins"'));
 		// Left truly empty, so the stacked mobile layout can hide it with :empty.
 		$this->assertStringContainsString('whitespace-nowrap"></td>', $html);
 		$this->assertStringContainsString('apartments-stacked', $html);

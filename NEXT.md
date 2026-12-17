@@ -68,7 +68,7 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 ## Done (2026-12-17): area and rent per apartment row
 
 - «Wohnungen» rows have two new optional text fields, «Fläche» (`area`) and
-  «Mietzins» (`rent`), each on its own row in the CP. The area is entered
+  «Nettomietzins» (`rent`), each on its own row in the CP. The area is entered
   without unit («ca. 60»); the template adds «m<sup>2</sup>». The rent is
   entered without «CHF»; the line «Nettomietzinse in CHF» appears below the table
   once a row has a rent.
@@ -82,7 +82,7 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 - A column only shows once a row has a value for it, so the table is
   unchanged until the client fills them in. With them, below `sm` each row
   becomes a block of label/value lines: «Wohnungstyp», «Anzahl», «Fläche»,
-  «Mietzins» (`.apartments-stacked` in `app.css`, labels from
+  «Nettomietzins» (`.apartments-stacked` in `app.css`, labels from
   `data-label`).
 
 ## Next
