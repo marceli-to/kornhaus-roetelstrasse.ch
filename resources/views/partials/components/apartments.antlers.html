@@ -22,16 +22,16 @@
           <tr>
             <td>{{ quantity }}</td>
             <td>
-              {{ description }}
+              <p>{{ description | sanitize }}</p>
               {{ if area || rent }}
                 <dl class="sm:hidden mt-4">
-                  {{ if area }}<div><dt class="inline font-semibold">Fläche:</dt> <dd class="inline">{{ area }} m<sup>2</sup></dd></div>{{ /if }}
-                  {{ if rent }}<div><dt class="inline font-semibold">Mietzins:</dt> <dd class="inline">{{ rent }}</dd></div>{{ /if }}
+                  {{ if area }}<div><dt class="inline font-semibold">Fläche:</dt> <dd class="inline">{{ area | sanitize }} m<sup>2</sup></dd></div>{{ /if }}
+                  {{ if rent }}<div><dt class="inline font-semibold">Mietzins:</dt> <dd class="inline">{{ rent | sanitize }}</dd></div>{{ /if }}
                 </dl>
               {{ /if }}
             </td>
-            {{ if has_area }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ if area }}{{ area }} m<sup>2</sup>{{ /if }}</td>{{ /if }}
-            {{ if has_rent }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ rent }}</td>{{ /if }}
+            {{ if has_area }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ if area }}{{ area | sanitize }} m<sup>2</sup>{{ /if }}</td>{{ /if }}
+            {{ if has_rent }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ rent | sanitize }}</td>{{ /if }}
           </tr>
         {{ /apartments }}
       </tbody>

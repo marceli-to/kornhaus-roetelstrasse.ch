@@ -20,19 +20,13 @@ fields:
                     input_type: number
                     type: text
                     display: Anzahl
-                    width: 33
+                    width: 100
                 -
                   handle: description
                   field:
-                    buttons:
-                      - bold
-                      - anchor
-                      - superscript
-                    toolbar_mode: floating
-                    remove_empty_nodes: true
-                    type: bard
+                    type: text
                     display: Typ
-                    width: 66
+                    width: 100
                 -
                   handle: area
                   field:

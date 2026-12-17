@@ -72,6 +72,10 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
   without unit («ca. 60»); the template adds «m<sup>2</sup>». The rent is
   entered without «CHF»; the line «Mietzinse in CHF» appears below the table
   once a row has a rent.
+- «Typ» is a plain text field now instead of Bard, and all four fields take
+  a full row in the CP. The rows already saved hold Bard nodes:
+  `php artisan apartments:types-to-text` rewrites them to their text (safe
+  to run twice).
 - A column only shows once a row has a value for it, so the table is
   unchanged until the client fills them in. Below `sm` the two values sit
   under the type instead.
@@ -84,6 +88,8 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 - `php please updates:run 5.73.5` (content is not in git)
 - In `.env`: `CACHE_DRIVER` → `CACHE_STORE`, `BROADCAST_DRIVER` →
   `BROADCAST_CONNECTION`
+- `php artisan apartments:types-to-text` (the apartment types on the server
+  are still Bard content; without it the «Wohnungstyp» column is empty)
 - `php artisan optimize:clear`, `php please stache:refresh`
 - CP users have to log in once more (session cookie name changed)
 - Sign-up form: `.env` gets `DB_CONNECTION=sqlite` (remove the other `DB_*`

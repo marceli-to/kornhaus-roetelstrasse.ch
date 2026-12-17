@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Console\Commands\ApartmentTypesToText;
 use Tests\TestCase;
 
 class ApartmentsTableTest extends TestCase
@@ -40,6 +41,30 @@ class ApartmentsTableTest extends TestCase
 		// The row without an area gets no stray unit.
 		$this->assertSame(2, substr_count($html, 'm<sup>2</sup>'));
 		$this->assertStringContainsString('Mietzinse in CHF', $html);
+	}
+
+	public function test_the_type_is_plain_text(): void
+	{
+		$html = $this->table([
+			['quantity' => 3, 'description' => 'Typ <b>A</b>'],
+		]);
+
+		$this->assertStringContainsString('Typ &lt;b&gt;A&lt;/b&gt;', $html);
+	}
+
+	public function test_bard_nodes_become_their_text(): void
+	{
+		$nodes = [
+			['type' => 'paragraph', 'content' => [
+				['type' => 'text', 'text' => 'Typ '],
+				['type' => 'text', 'marks' => [['type' => 'bold']], 'text' => 'A'],
+				['type' => 'hardBreak'],
+				['type' => 'text', 'text' => 'gross'],
+			]],
+			['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'zweite Zeile']]],
+		];
+
+		$this->assertSame('Typ A gross zweite Zeile', ApartmentTypesToText::plainText($nodes));
 	}
 
 	public function test_a_column_only_appears_when_a_row_has_a_value_for_it(): void
