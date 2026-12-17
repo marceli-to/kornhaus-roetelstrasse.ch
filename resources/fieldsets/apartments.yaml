@@ -33,6 +33,7 @@ fields:
                     type: text
                     display: Fläche
                     instructions: 'Nur die Zahl, z.B. «ca. 60». «m²» wird automatisch angefügt. Leer lassen, wenn noch nicht bekannt.'
+                    instructions_position: below
                     append: m²
                     width: 100
                 -
@@ -41,6 +42,7 @@ fields:
                     type: text
                     display: Mietzins
                     instructions: 'Ohne «CHF». Unter der Tabelle steht automatisch «Mietzinse in CHF». Leer lassen, wenn noch nicht bekannt.'
+                    instructions_position: below
                     width: 100
   -
     import: editor
