@@ -33,5 +33,19 @@ fields:
                     type: bard
                     display: Typ
                     width: 66
+                -
+                  handle: area
+                  field:
+                    type: text
+                    display: Fläche
+                    instructions: 'Mit Einheit, z.B. «ca. 60 m²». Leer lassen, wenn noch nicht bekannt.'
+                    width: 50
+                -
+                  handle: rent
+                  field:
+                    type: text
+                    display: Mietzins
+                    instructions: 'Mit Währung, z.B. «ab CHF 1500». Leer lassen, wenn noch nicht bekannt.'
+                    width: 50
   -
     import: editor

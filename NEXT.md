@@ -65,6 +65,15 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 - 404 page in the site layout (`errors/layout.antlers.html` wraps
   `layout/default`, body class `page-error`). Before it was a bare `<p>`.
 
+## Done (2026-12-17): area and rent per apartment row
+
+- «Wohnungen» rows have two new optional text fields, «Fläche» (`area`) and
+  «Mietzins» (`rent`), entered with unit and currency. A column only shows
+  once a row has a value for it, so the table is unchanged until the client
+  fills them in. Below `sm` the two values sit under the type instead.
+- Open (client): the column titles «Fläche» / «Mietzins» are mine, and
+  whether the rent is net or gross is up to the text they enter.
+
 ## Next
 
 **Deploy to production:**
