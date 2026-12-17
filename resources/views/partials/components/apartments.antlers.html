@@ -5,33 +5,25 @@
   {{ partial:layout/inner class="py-72 md:py-96 lg:py-120" }}
   <h1>Wohnungen</h1>
   {{ if apartments }}
-    {{# The area and rent columns only appear once a row has a value. Below sm they move under the type. #}}
+    {{# The area and rent columns only appear once a row has a value. With them the table stacks below sm (.apartments-stacked in app.css): four columns don't fit a phone. #}}
     {{ has_area = (apartments | pluck('area') | filter_empty | count) > 0 }}
     {{ has_rent = (apartments | pluck('rent') | filter_empty | count) > 0 }}
-    <table class="{{ has_rent ? 'mb-12 md:mb-16' : 'mb-32 md:mb-44 lg:mb-56' }} w-full {{ has_area || has_rent ? 'max-w-6xl' : 'max-w-4xl' }} text-sm md:text-md lg:text-lg xl:text-xl">
+    <table class="{{ has_rent ? 'mb-12 md:mb-16' : 'mb-32 md:mb-44 lg:mb-56' }} w-full {{ has_area || has_rent ? 'apartments-stacked max-w-6xl' : 'max-w-4xl' }} text-sm md:text-md lg:text-lg xl:text-xl">
       <thead class="font-work-sans font-bold text-xs text-left [&>tr]:border-b-2 [&>tr]:border-charcoal [&>tr>th]:pb-12 [&>tr>th]:md:pb-16">
         <tr>
           <th scope="col" class="pr-18 sm:pr-24 md:pr-36 lg:pr-48">Anzahl</th>
           <th scope="col">Wohnungstyp</th>
-          {{ if has_area }}<th scope="col" class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48">Fläche</th>{{ /if }}
-          {{ if has_rent }}<th scope="col" class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48">Mietzins</th>{{ /if }}
+          {{ if has_area }}<th scope="col" class="sm:pl-24 md:pl-36 lg:pl-48">Fläche</th>{{ /if }}
+          {{ if has_rent }}<th scope="col" class="sm:pl-24 md:pl-36 lg:pl-48">Mietzins</th>{{ /if }}
         </tr>
       </thead>
       <tbody class="[&>tr]:border-b [&>tr]:border-charcoal [&>tr>td]:py-12 [&>tr>td]:md:py-16 [&>tr>td]:align-top">
         {{ apartments }}
           <tr>
-            <td>{{ quantity }}</td>
-            <td>
-              {{ description | sanitize }}
-              {{ if area || rent }}
-                <dl class="sm:hidden mt-4">
-                  {{ if area }}<div><dt class="inline font-semibold">Fläche:</dt> <dd class="inline">{{ area | sanitize }} m<sup>2</sup></dd></div>{{ /if }}
-                  {{ if rent }}<div><dt class="inline font-semibold">Mietzins:</dt> <dd class="inline">{{ rent | sanitize }}</dd></div>{{ /if }}
-                </dl>
-              {{ /if }}
-            </td>
-            {{ if has_area }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ if area }}{{ area | sanitize }} m<sup>2</sup>{{ /if }}</td>{{ /if }}
-            {{ if has_rent }}<td class="hidden sm:table-cell pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ rent | sanitize }}</td>{{ /if }}
+            <td data-label="Anzahl">{{ quantity }}</td>
+            <td class="apartment-type">{{ description | sanitize }}</td>
+            {{ if has_area }}<td data-label="Fläche" class="sm:pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ if area }}{{ area | sanitize }} m<sup>2</sup>{{ /if }}</td>{{ /if }}
+            {{ if has_rent }}<td data-label="Mietzins" class="sm:pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ rent | sanitize }}</td>{{ /if }}
           </tr>
         {{ /apartments }}
       </tbody>

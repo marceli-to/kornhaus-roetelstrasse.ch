@@ -77,8 +77,10 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
   `php artisan apartments:types-to-text` rewrites them to their text (safe
   to run twice).
 - A column only shows once a row has a value for it, so the table is
-  unchanged until the client fills them in. Below `sm` the two values sit
-  under the type instead.
+  unchanged until the client fills them in. With them, below `sm` each row
+  becomes a block: the type on top, then «Anzahl», «Fläche», «Mietzins» as
+  label/value lines (`.apartments-stacked` in `app.css`, labels from
+  `data-label`).
 
 ## Next
 
