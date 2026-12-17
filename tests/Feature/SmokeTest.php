@@ -22,6 +22,15 @@ class SmokeTest extends TestCase
 		}
 	}
 
+	public function test_an_unknown_page_gets_the_404_page_in_the_site_layout(): void
+	{
+		$this->get('/gibt-es-nicht')
+			->assertNotFound()
+			->assertSee('<h1>Seite nicht gefunden</h1>', false)
+			->assertSee('<header', false)
+			->assertSee('<footer', false);
+	}
+
 	public function test_control_panel_screens_load(): void
 	{
 		// Unsaved, so the test never writes a file into users/.

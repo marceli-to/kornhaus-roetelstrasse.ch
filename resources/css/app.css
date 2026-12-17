@@ -168,6 +168,18 @@ body.page-imprint main a {
   @apply underline underline-offset-4 decoration-1 hover:no-underline
 }
 
+body.page-error main {
+  @apply leading-[1.5] pt-72 xl:pt-96;
+}
+
+body.page-error main p {
+  @apply mb-25 xl:mb-35;
+}
+
+body.page-error main a {
+  @apply underline underline-offset-4 decoration-1 hover:no-underline;
+}
+
 body.page-application main {
   @apply pt-72 xl:pt-96;
 }

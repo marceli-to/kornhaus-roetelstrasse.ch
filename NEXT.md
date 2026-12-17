@@ -53,6 +53,18 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 - Verified: 14 tests; locally in the browser, form → queue → liegenschaften,
   stored with the right estate, rooms, floors and E.164 phones.
 
+## Done (2026-12-17)
+
+- Prod content and `public/assets` checked against Statamic 6:
+  `updates:run 5.73.5` changes nothing in `content/`, the three pages render
+  to the same HTML as the live site (apart from the Tailwind 4 class
+  renames), every image and video URL answers 200.
+- Architecture image: the preset was passed with literal quotes
+  (`'focal-4-3'`), so every breakpoint got the uncropped original. Now the
+  4:3 focal crop, like the intro.
+- 404 page in the site layout (`errors/layout.antlers.html` wraps
+  `layout/default`, body class `page-error`). Before it was a bare `<p>`.
+
 ## Next
 
 **Deploy to production:**
