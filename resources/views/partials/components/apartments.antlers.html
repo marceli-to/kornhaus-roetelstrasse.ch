@@ -22,7 +22,7 @@
           <tr>
             <td>{{ quantity }}</td>
             <td>
-              <p>{{ description | sanitize }}</p>
+              {{ description | sanitize }}
               {{ if area || rent }}
                 <dl class="sm:hidden mt-4">
                   {{ if area }}<div><dt class="inline font-semibold">Fläche:</dt> <dd class="inline">{{ area | sanitize }} m<sup>2</sup></dd></div>{{ /if }}
