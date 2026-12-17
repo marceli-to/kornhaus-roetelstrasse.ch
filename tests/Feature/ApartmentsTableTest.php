@@ -34,10 +34,10 @@ class ApartmentsTableTest extends TestCase
 
 		$this->assertSame(4, substr_count($html, '<th '));
 		$this->assertStringContainsString('>Fläche</th>', $html);
-		$this->assertStringContainsString('>Nettomietzins</th>', $html);
+		$this->assertStringContainsString('>Nettomietzins*</th>', $html);
 		// Each row has both cells, so a row without values keeps the columns aligned.
 		$this->assertSame(2, substr_count($html, '<td data-label="Fläche"'));
-		$this->assertSame(2, substr_count($html, '<td data-label="Nettomietzins"'));
+		$this->assertSame(2, substr_count($html, '<td data-label="Nettomietzins*"'));
 		// Left truly empty, so the stacked mobile layout can hide it with :empty.
 		$this->assertStringContainsString('whitespace-nowrap"></td>', $html);
 		$this->assertStringContainsString('apartments-stacked', $html);
@@ -45,7 +45,7 @@ class ApartmentsTableTest extends TestCase
 		$this->assertStringContainsString('whitespace-nowrap">34</td>', $html);
 		// The row without an area gets no stray unit.
 		$this->assertSame(1, substr_count($html, 'm<sup>2</sup>'));
-		$this->assertStringContainsString('Nettomietzinse in CHF', $html);
+		$this->assertStringContainsString('>* Nettomietzinse in CHF</p>', $html);
 	}
 
 	public function test_a_note_replaces_the_currency_line(): void
@@ -54,7 +54,7 @@ class ApartmentsTableTest extends TestCase
 			['quantity' => 3, 'description' => 'Typ A', 'rent' => '34'],
 		], ['note' => 'Ein Hinweis <zur> Tabelle']);
 
-		$this->assertStringContainsString('Ein Hinweis &lt;zur&gt; Tabelle</p>', $html);
+		$this->assertStringContainsString('>* Ein Hinweis &lt;zur&gt; Tabelle</p>', $html);
 		$this->assertStringNotContainsString('Nettomietzinse in CHF', $html);
 	}
 
@@ -64,7 +64,8 @@ class ApartmentsTableTest extends TestCase
 			['quantity' => 3, 'description' => 'Typ A'],
 		], ['note' => 'Ein Hinweis']);
 
-		$this->assertStringContainsString('Ein Hinweis</p>', $html);
+		// No rent column, so no asterisk to refer to.
+		$this->assertStringContainsString('>Ein Hinweis</p>', $html);
 	}
 
 	public function test_the_type_is_plain_text(): void
@@ -100,6 +101,6 @@ class ApartmentsTableTest extends TestCase
 		$this->assertSame(3, substr_count($html, '<th '));
 		$this->assertStringNotContainsString('Fläche', $html);
 		$this->assertStringNotContainsString('<sup>', $html);
-		$this->assertStringContainsString('Nettomietzinse in CHF', $html);
+		$this->assertStringContainsString('>* Nettomietzinse in CHF</p>', $html);
 	}
 }

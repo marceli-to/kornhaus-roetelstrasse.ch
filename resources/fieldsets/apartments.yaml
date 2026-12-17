@@ -49,7 +49,7 @@ fields:
     field:
       type: text
       display: 'Hinweis unter der Tabelle'
-      instructions: 'Erscheint klein unter der Tabelle. Leer lassen für «Nettomietzinse in CHF» (nur wenn Mietzinse erfasst sind).'
+      instructions: 'Erscheint klein unter der Tabelle. Sind Mietzinse erfasst, wird der Stern (*) der Spalte «Nettomietzins» automatisch vorangestellt. Leer lassen für «Nettomietzinse in CHF».'
       instructions_position: below
   -
     import: editor

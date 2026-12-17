@@ -14,7 +14,7 @@
           <th scope="col" class="pr-18 sm:pr-24 md:pr-36 lg:pr-48">Anzahl</th>
           <th scope="col">Wohnungstyp</th>
           {{ if has_area }}<th scope="col" class="sm:pl-24 md:pl-36 lg:pl-48">Fläche</th>{{ /if }}
-          {{ if has_rent }}<th scope="col" class="sm:pl-24 md:pl-36 lg:pl-48">Nettomietzins</th>{{ /if }}
+          {{ if has_rent }}<th scope="col" class="sm:pl-24 md:pl-36 lg:pl-48">Nettomietzins*</th>{{ /if }}
         </tr>
       </thead>
       <tbody class="[&>tr]:border-b [&>tr]:border-charcoal [&>tr>td]:py-12 [&>tr>td]:md:py-16 [&>tr>td]:align-top">
@@ -23,16 +23,16 @@
             <td data-label="Anzahl">{{ quantity }}</td>
             <td data-label="Wohnungstyp" class="apartment-type">{{ description | sanitize }}</td>
             {{ if has_area }}<td data-label="Fläche" class="sm:pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ if area }}{{ area | sanitize }} m<sup>2</sup>{{ /if }}</td>{{ /if }}
-            {{ if has_rent }}<td data-label="Nettomietzins" class="sm:pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ rent | sanitize }}</td>{{ /if }}
+            {{ if has_rent }}<td data-label="Nettomietzins*" class="sm:pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ rent | sanitize }}</td>{{ /if }}
           </tr>
         {{ /apartments }}
       </tbody>
     </table>
-    {{# The editor's note; without one, the currency line as soon as there are rents. #}}
+    {{# The editor's note; without one, the currency line as soon as there are rents. With rents it is the footnote to the column title's asterisk. #}}
     {{ if note }}
-      <p class="mb-32 md:mb-44 lg:mb-56 text-xs md:text-sm">{{ note | sanitize }}</p>
+      <p class="mb-32 md:mb-44 lg:mb-56 text-xs md:text-sm">{{ if has_rent }}* {{ /if }}{{ note | sanitize }}</p>
     {{ elseif has_rent }}
-      <p class="mb-32 md:mb-44 lg:mb-56 text-xs md:text-sm">Nettomietzinse in CHF</p>
+      <p class="mb-32 md:mb-44 lg:mb-56 text-xs md:text-sm">* Nettomietzinse in CHF</p>
     {{ /if }}
   {{ /if }}
   {{ if editor }}

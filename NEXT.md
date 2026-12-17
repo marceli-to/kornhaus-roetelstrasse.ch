@@ -79,6 +79,8 @@ Upgrade to the current stack, branch `upgrade/laravel-13-statamic-6`:
 - The block has a text field «Hinweis unter der Tabelle» (`note`) that
   replaces that line, for the client's combined wording (net rents plus the
   ancillary costs). It has to be filled in the CP on production.
+- The rent column is titled «Nettomietzins*»; with rents the line below the
+  table gets the «* » in front automatically.
 - A column only shows once a row has a value for it, so the table is
   unchanged until the client fills them in. With them, below `sm` each row
   becomes a block of label/value lines: «Wohnungstyp», «Anzahl», «Fläche»,
