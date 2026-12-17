@@ -21,7 +21,7 @@
         {{ apartments }}
           <tr>
             <td data-label="Anzahl">{{ quantity }}</td>
-            <td class="apartment-type">{{ description | sanitize }}</td>
+            <td data-label="Wohnungstyp" class="apartment-type">{{ description | sanitize }}</td>
             {{ if has_area }}<td data-label="Fläche" class="sm:pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ if area }}{{ area | sanitize }} m<sup>2</sup>{{ /if }}</td>{{ /if }}
             {{ if has_rent }}<td data-label="Mietzins" class="sm:pl-24 md:pl-36 lg:pl-48 whitespace-nowrap">{{ rent | sanitize }}</td>{{ /if }}
           </tr>
